@@ -1,0 +1,344 @@
+<mxfile host="Electron" modified="2026-12-27T18:20:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram name="System Overview" id="U4bAIstg7eFWZFCffoCX">
+    <mxGraphModel dx="1420" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="920" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== TITLE & LEGEND ==================== -->
+        <mxCell id="title" value="&lt;b&gt;Felix Rover — System Architecture&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=20;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="16" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Two-Level Rocker-Bogie Rover Architecture (High Level &amp;amp; Low Level)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="30" y="46" width="480" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Legend Box -->
+        <mxCell id="legend_box" value="" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="20" width="520" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_active_icon" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="776" y="34" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_active_txt" value="Active" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="802" y="32" width="48" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_opt_icon" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;dashed=1;dashPattern=4 3;" vertex="1" parent="1">
+          <mxGeometry x="858" y="34" width="22" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_opt_txt" value="Optional / Expansion / TBD" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="884" y="32" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_pwr_line" value="" style="endArrow=classic;html=1;strokeColor=#DC2626;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1044" y="42" as="sourcePoint" />
+            <mxPoint x="1074" y="42" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_pwr_txt" value="Power" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1078" y="32" width="45" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_sig_line" value="" style="endArrow=classic;html=1;strokeColor=#1E40AF;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1132" y="42" as="sourcePoint" />
+            <mxPoint x="1162" y="42" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_sig_txt" value="Data / Control" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="1166" y="32" width="100" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== POWER DISTRIBUTION (LEFT) ==================== -->
+        <mxCell id="pwr_container" value="&lt;b&gt;POWER DISTRIBUTION&lt;/b&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;dashed=1;dashPattern=6 4;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="310" height="810" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bat" value="&lt;b&gt;Main Battery&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;4S Lithium&lt;br&gt;(14.8 V nom)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.8;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;" vertex="1" parent="pwr_container">
+          <mxGeometry x="18" y="335" width="96" height="104" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pwr_14v_lbl" value="&lt;b&gt;14.8 V&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=10;fontColor=#B91C1C;" vertex="1" parent="pwr_container">
+          <mxGeometry x="145" y="458" width="44" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pwr_junc" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#DC2626;" vertex="1" parent="pwr_container">
+          <mxGeometry x="135" y="384" width="6" height="6" as="geometry" />
+        </mxCell>
+
+        <mxCell id="buck_tbd" value="&lt;b&gt;DC-DC Buck&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;(TBD)&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1.5;dashed=1;dashPattern=5 3;fontFamily=Helvetica;fontSize=12;fontColor=#475569;" vertex="1" parent="pwr_container">
+          <mxGeometry x="166" y="57" width="122" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="buck_5v" value="&lt;b&gt;DC-DC Buck&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;5V&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;" vertex="1" parent="pwr_container">
+          <mxGeometry x="166" y="279" width="122" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="vmon" value="&lt;b&gt;Battery Voltage&lt;br&gt;Monitor&lt;/b&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=11;fontColor=#0F172A;" vertex="1" parent="pwr_container">
+          <mxGeometry x="166" y="361" width="122" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="buck_12v" value="&lt;b&gt;DC-DC Buck&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;12V&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;" vertex="1" parent="pwr_container">
+          <mxGeometry x="166" y="529" width="122" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="buck_6v" value="&lt;b&gt;DC-DC Buck&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;6V&lt;/font&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;" vertex="1" parent="pwr_container">
+          <mxGeometry x="166" y="739" width="122" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== HIGH LEVEL ==================== -->
+        <mxCell id="hl_container" value="&lt;b&gt;HIGH LEVEL&lt;/b&gt;  &lt;font style=&quot;font-size:11px;font-weight:normal;color:#64748B;&quot;&gt;(Architecture TBD)&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F0F7FF;strokeColor=#60A5FA;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=16;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="385" y="85" width="895" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hl_ctrl" value="&lt;b&gt;High-Level Controller&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;(TBD)&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;dashed=1;dashPattern=6 4;fontFamily=Helvetica;fontSize=14;fontColor=#1E3A8A;" vertex="1" parent="hl_container">
+          <mxGeometry x="70" y="37" width="280" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lidar" value="&lt;b&gt;LiDAR STL-19P&lt;/b&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#16A34A;strokeColor=#15803D;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="hl_container">
+          <mxGeometry x="555" y="35" width="305" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hl_periph" value="&lt;b&gt;Other Sensors / Comms / Peripherals&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;(TBD)&lt;/font&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;dashed=1;dashPattern=5 3;fontFamily=Helvetica;fontSize=11;fontColor=#14532D;" vertex="1" parent="hl_container">
+          <mxGeometry x="555" y="89" width="305" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LOW LEVEL ==================== -->
+        <mxCell id="ll_container" value="&lt;b&gt;LOW LEVEL&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F0F7FF;strokeColor=#2563EB;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontColor=#1D4ED8;" vertex="1" parent="1">
+          <mxGeometry x="385" y="310" width="895" height="218" as="geometry" />
+        </mxCell>
+
+        <mxCell id="teensy" value="&lt;b&gt;&lt;font style=&quot;font-size:16px;&quot;&gt;Teensy 4.1&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#DBEAFE;&quot;&gt;Core Controller · 3.3V Logic&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Helvetica;fontColor=#FFFFFF;" vertex="1" parent="ll_container">
+          <mxGeometry x="70" y="45" width="280" height="145" as="geometry" />
+        </mxCell>
+
+        <mxCell id="imu" value="&lt;b&gt;IMU BNO055&lt;/b&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#16A34A;strokeColor=#15803D;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="ll_container">
+          <mxGeometry x="555" y="46" width="305" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tof" value="&lt;b&gt;ToF Sensor VL6180X&lt;/b&gt;  &lt;font style=&quot;font-size:10px;&quot;&gt;(Optional)&lt;/font&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;dashed=1;dashPattern=5 3;fontFamily=Helvetica;fontSize=12;fontColor=#14532D;" vertex="1" parent="ll_container">
+          <mxGeometry x="555" y="98" width="305" height="42" as="geometry" />
+        </mxCell>
+
+        <mxCell id="exp_hdr" value="&lt;b&gt;Expansion Headers&lt;/b&gt;  &lt;font style=&quot;font-size:10px;&quot;&gt;(Future Sensors)&lt;/font&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;dashed=1;dashPattern=5 3;fontFamily=Helvetica;fontSize=12;fontColor=#14532D;" vertex="1" parent="ll_container">
+          <mxGeometry x="555" y="150" width="305" height="42" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== DRIVE MOTORS (BOTTOM LEFT) ==================== -->
+        <mxCell id="drive_container" value="&lt;b&gt;DRIVE MOTORS&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="385" y="585" width="480" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="motor_drivers" value="&lt;b&gt;3x TB6612FNG&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Motor Drivers&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="drive_container">
+          <mxGeometry x="30" y="31" width="210" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="encoders" value="&lt;b&gt;Encoders&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;4x active · 2x expansion&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#78350F;" vertex="1" parent="drive_container">
+          <mxGeometry x="260" y="31" width="195" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="motors_group" value="&lt;b&gt;Drive Motors — JGB37-520&lt;/b&gt;  &lt;font style=&quot;font-size:10px;font-weight:normal;&quot;&gt;(4x active + 2x expansion)&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;strokeWidth=1.2;verticalAlign=top;align=center;spacingTop=6;fontFamily=Helvetica;fontSize=11;fontColor=#713F12;" vertex="1" parent="drive_container">
+          <mxGeometry x="30" y="109" width="425" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m_fl" value="&lt;b&gt;FL&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="motors_group">
+          <mxGeometry x="15" y="36" width="56" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m_fr" value="&lt;b&gt;FR&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="motors_group">
+          <mxGeometry x="83" y="36" width="56" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m_rl" value="&lt;b&gt;RL&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="motors_group">
+          <mxGeometry x="151" y="36" width="56" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m_rr" value="&lt;b&gt;RR&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="motors_group">
+          <mxGeometry x="219" y="36" width="56" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m_ml" value="&lt;b&gt;ML&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;(exp)&lt;/font&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;dashed=1;dashPattern=4 3;fontFamily=Helvetica;fontSize=11;fontColor=#92400E;" vertex="1" parent="motors_group">
+          <mxGeometry x="287" y="36" width="56" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="m_mr" value="&lt;b&gt;MR&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;(exp)&lt;/font&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.5;dashed=1;dashPattern=4 3;fontFamily=Helvetica;fontSize=11;fontColor=#92400E;" vertex="1" parent="motors_group">
+          <mxGeometry x="355" y="36" width="56" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== STEERING (BOTTOM RIGHT) ==================== -->
+        <mxCell id="steer_container" value="&lt;b&gt;STEERING&lt;/b&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=8;fontFamily=Helvetica;fontSize=13;fontColor=#B45309;" vertex="1" parent="1">
+          <mxGeometry x="895" y="585" width="385" height="220" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pca9685" value="&lt;b&gt;PCA9685&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;PWM Driver&lt;/font&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="steer_container">
+          <mxGeometry x="73" y="31" width="240" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="servos_group" value="&lt;b&gt;4x Steering Servos&lt;/b&gt;  &lt;font style=&quot;font-size:10px;font-weight:normal;&quot;&gt;(Miuzei 20 kg)&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#EAB308;strokeWidth=1.2;verticalAlign=top;align=center;spacingTop=6;fontFamily=Helvetica;fontSize=11;fontColor=#713F12;" vertex="1" parent="steer_container">
+          <mxGeometry x="30" y="109" width="325" height="92" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s_fl" value="&lt;b&gt;FL&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="servos_group">
+          <mxGeometry x="14" y="36" width="64" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_fr" value="&lt;b&gt;FR&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="servos_group">
+          <mxGeometry x="92" y="36" width="64" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rl" value="&lt;b&gt;RL&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="servos_group">
+          <mxGeometry x="170" y="36" width="64" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rr" value="&lt;b&gt;RR&lt;/b&gt;" style="rounded=1;arcSize=24;whiteSpace=wrap;html=1;fillColor=#F59E0B;strokeColor=#B45309;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#FFFFFF;" vertex="1" parent="servos_group">
+          <mxGeometry x="248" y="36" width="64" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== POWER CONNECTIONS (14.8V BUS) ==================== -->
+        <mxCell id="e_bat_tbd" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;dashed=1;dashPattern=5 3;endArrow=classic;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bat" target="buck_tbd">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="168" y="472" />
+              <mxPoint x="168" y="168" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_bat_5v" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bat" target="buck_5v">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="168" y="472" />
+              <mxPoint x="168" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_bat_vmon" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bat" target="vmon">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_bat_12v" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bat" target="buck_12v">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="168" y="472" />
+              <mxPoint x="168" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_bat_6v" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bat" target="buck_6v">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="168" y="472" />
+              <mxPoint x="168" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== POWER OUTPUTS TO SUBSYSTEMS ==================== -->
+        <mxCell id="e_tbd_hl" value="Power (TBD)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;dashed=1;dashPattern=5 3;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#B91C1C;labelBackgroundColor=#F0F7FF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="buck_tbd" target="hl_ctrl">
+          <mxGeometry x="0.46" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_5v_teensy" value="&lt;b&gt;5V&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2414;entryDx=0;entryDy=0;" edge="1" parent="1" source="buck_5v" target="teensy">
+          <mxGeometry x="-0.32" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_vmon_teensy" value="Analog&lt;br&gt;feedback" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.8;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#1E40AF;labelBackgroundColor=#F0F7FF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8069;entryDx=0;entryDy=0;" edge="1" parent="1" source="vmon" target="teensy">
+          <mxGeometry x="0.46" y="-18" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_12v_drv" value="&lt;b&gt;12V&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="buck_12v" target="motor_drivers">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_6v_servos" value="&lt;b&gt;6V Servo Power&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#B91C1C;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="buck_6v" target="servos_group">
+          <mxGeometry x="-0.08" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1088" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== HL <-> LL LINK ==================== -->
+        <mxCell id="e_hl_ll" value="" style="shape=flexArrow;endArrow=classic;startArrow=classic;html=1;rounded=0;fillColor=#FACC15;strokeColor=#CA8A04;strokeWidth=1.5;width=14;startSize=6;endSize=6;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="hl_ctrl" target="teensy">
+          <mxGeometry width="100" height="100" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hl_ll_lbl" value="&lt;b&gt;Serial / USB&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;color:#64748B;&quot;&gt;Bidirectional&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fontColor=#0F172A;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="614" y="262" width="110" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== HIGH LEVEL DATA CONNECTIONS ==================== -->
+        <mxCell id="e_lidar_hl" value="UART / USB" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.8;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#F0F7FF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.2065;entryDx=0;entryDy=0;" edge="1" parent="1" source="lidar" target="hl_ctrl">
+          <mxGeometry y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_periph_hl" value="TBD" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.5;dashed=1;dashPattern=5 3;startArrow=classic;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#F0F7FF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.7935;entryDx=0;entryDy=0;" edge="1" parent="1" source="hl_periph" target="hl_ctrl">
+          <mxGeometry y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== LOW LEVEL SENSOR CONNECTIONS ==================== -->
+        <mxCell id="e_imu_teensy" value="&lt;b&gt;I2C&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.8;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#F0F7FF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.1517;entryDx=0;entryDy=0;" edge="1" parent="1" source="imu" target="teensy">
+          <mxGeometry y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_tof_teensy" value="I2C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.5;dashed=1;dashPattern=5 3;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#F0F7FF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5103;entryDx=0;entryDy=0;" edge="1" parent="1" source="tof" target="teensy">
+          <mxGeometry y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_exp_teensy" value="I2C / UART / SPI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.5;dashed=1;dashPattern=5 3;startArrow=classic;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#F0F7FF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8690;entryDx=0;entryDy=0;" edge="1" parent="1" source="exp_hdr" target="teensy">
+          <mxGeometry y="-11" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== TEENSY <-> ACTUATION CONNECTIONS ==================== -->
+        <mxCell id="e_teensy_drv" value="&lt;b&gt;PWM / DIR&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.8;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;exitX=0.2321;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="teensy" target="motor_drivers">
+          <mxGeometry x="0.02" y="-36" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_enc_teensy" value="&lt;b&gt;Encoders&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.8;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;exitX=0.1538;exitY=0;exitDx=0;exitDy=0;entryX=0.7857;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="encoders" target="teensy">
+          <mxGeometry x="-0.02" y="34" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_teensy_pca" value="&lt;b&gt;I2C&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#1E40AF;strokeWidth=1.8;endArrow=classic;fontFamily=Helvetica;fontSize=11;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;exitX=0.9286;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="teensy" target="pca9685">
+          <mxGeometry x="0.05" y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="715" y="558" />
+              <mxPoint x="1088" y="558" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== INTERNAL ACTUATION CONNECTIONS ==================== -->
+        <mxCell id="e_drv_motors" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=1.8;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2471;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="motor_drivers" target="motors_group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_motors_enc" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=1.8;endArrow=classic;exitX=0.7706;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="motors_group" target="encoders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_pca_servos" value="PWM" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#B45309;strokeWidth=1.8;endArrow=classic;fontFamily=Helvetica;fontSize=10;fontColor=#92400E;labelBackgroundColor=#FFFBEB;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pca9685" target="servos_group">
+          <mxGeometry x="-0.15" y="24" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
